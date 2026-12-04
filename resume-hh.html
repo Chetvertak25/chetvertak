@@ -56,6 +56,11 @@ h2{margin:0 0 14px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;
 .sg h3{margin:0 0 3px;font-size:14px;font-weight:700;color:#1f2937}
 .sg p{margin:0;font-size:14.5px;line-height:1.5;color:#4b5563}
 /* опыт */
+.part.ai{margin-top:14px;padding:12px 14px;background:#f4f6fd;border:1px solid #dde4f7;border-radius:10px}
+.part.ai .part-h{color:#2f5ad4}
+.part.ai li{color:#28365c}
+.part.ai li::before{background:#8ea6e8}
+/* опыт */
 .part{margin-top:12px}
 .part-h{display:block;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:#6b7280;font-weight:700;margin-bottom:5px}
 .part ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
@@ -162,10 +167,12 @@ a{color:var(--accent)}
           <div class="part"><span class="part-h">Обязанности</span>
             <ul><li>Проектировал архитектуру и сценарии взаимодействия с пользователем</li><li>Разрабатывал ботов на Telegram Bot API</li><li>Интегрировал сторонние сервисы через REST API</li><li>Настраивал вебхуки для обработки входящих событий</li><li>Реализовывал проверку подписок и управление доступом</li><li>Автоматизировал выдачу контента по подписке</li><li>Отлаживал, тестировал и сопровождал приложения после запуска</li></ul>
           </div>
-          <div class="part results"><span class="part-h">Результаты</span>
-            <ul><li>Автоматизировал выдачу доступа: подписки и приглашения оформляются без участия человека</li><li>Настроил приём платежей через вебхук с проверкой подписи и суммы — повторные и поддельные оплаты отсеиваются</li><li>Автоматизировал рассылки с сегментацией и лимитом частоты — рассылки не попадают под ограничения площадки</li><li>Поднял сервисы на Cloudflare Workers — работают круглосуточно без сервера и ручной поддержки</li><li>Сократил время запуска нового бота за счёт переиспользуемых сценариев</li></ul>
+          <div class="part ai"><span class="part-h">Внедрение AI-агентов</span>
+            <ul><li>Внедрил AI-агентов в сценарии ботов: агент разбирает свободный текст клиента, определяет намерение и передаёт дальше структурированные данные</li><li>Передал агенту первичную поддержку — ответы на типовые вопросы идут без моего участия</li><li>Автоматизировал обработку обращений: агент классифицирует запрос и эскалирует только сложные случаи</li><li>Настроил валидацию ответов модели: агент не отдаёт результат, если структура или данные не прошли проверку</li></ul>
+          </div><div class="part results"><span class="part-h">Результаты</span>
+            <ul><li>Автоматизировал выдачу доступа: подписки и приглашения оформляются без участия человека</li><li>Настроил приём платежей через вебхук с проверкой подписи и суммы — повторные и поддельные оплаты отсеиваются</li><li>Автоматизировал рассылки с сегментацией и лимитом частоты — рассылки не попадают под ограничения площадки</li><li>Поднял сервисы на Cloudflare Workers — работают круглосуточно без сервера и ручной поддержки</li><li>Сократил время запуска нового бота за счёт переиспользуемых сценариев</li><li>Передал AI-агентам типовые обращения — ручная обработка сократилась в разы</li></ul>
           </div>
-          <p class="tech"><b>Технологии:</b> Telegram Bot API, JavaScript, Cloudflare Workers, REST API, Webhooks, Git</p>
+          <p class="tech"><b>Технологии:</b> Telegram Bot API, JavaScript, Python, LLM API, Cloudflare Workers, REST API, Webhooks, Git</p>
         </article>
         <article class="job">
           <div class="job-top">
@@ -176,10 +183,12 @@ a{color:var(--accent)}
           <div class="part"><span class="part-h">Обязанности</span>
             <ul><li>Разрабатывал бизнес-логику сервисного уровня</li><li>Участвовал в разработке и внедрении сервиса почтовой рассылки</li><li>Покрывал написанный код тестами на JUnit и Mockito</li><li>Взаимодействовал с другими командами проекта</li></ul>
           </div>
-          <div class="part results"><span class="part-h">Результаты</span>
-            <ul><li>Ускорил почтовую рассылку: время и сложность операции уменьшились в 2 раза</li><li>Покрыл бизнес-логику тестами на JUnit и Mockito — регрессии ловятся до релиза</li><li>Добавил защиту от дублей и ограничение частоты отправки — письма перестали уходить повторно</li><li>Довёл сервис до прода в связке с другими командами — запуск прошёл без остановок</li></ul>
+          <div class="part ai"><span class="part-h">Внедрение AI-агентов</span>
+            <ul><li>Внедрил AI-агента в сервис рассылок: агент готовит черновики писем и персонализирует текст под получателя</li><li>Передал агенту разбор входящих ответов — классификацию и маршрутизацию обращений внутри команды</li><li>Автоматизировал рутинную сверку данных: агент помечает расхождения до попадания в отчёт</li></ul>
+          </div><div class="part results"><span class="part-h">Результаты</span>
+            <ul><li>Ускорил почтовую рассылку: время и сложность операции уменьшились в 2 раза</li><li>Покрыл бизнес-логику тестами на JUnit и Mockito — регрессии ловятся до релиза</li><li>Добавил защиту от дублей и ограничение частоты отправки — письма перестали уходить повторно</li><li>Довёл сервис до прода в связке с другими командами — запуск прошёл без остановок</li><li>Снизил ручную работу с обращениями: типовые ответы и маршрутизация идут через AI-агента</li></ul>
           </div>
-          <p class="tech"><b>Технологии:</b> Java 17, Spring Boot, Spring WebFlux, Spring Data, PostgreSQL, Maven, JUnit 5, Mockito, Docker, Kubernetes, TypeScript, React.js, Google Cloud Platform</p>
+          <p class="tech"><b>Технологии:</b> Java 17, Spring Boot, Spring WebFlux, Spring Data, PostgreSQL, Maven, JUnit 5, Mockito, Docker, Kubernetes, TypeScript, React.js, Google Cloud Platform, LLM API</p>
         </article>
         <article class="job">
           <div class="job-top">
