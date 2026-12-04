@@ -101,3 +101,13 @@ table.edges td:first-child{font-weight:700;width:40%}
 .foot{border-top:1px solid var(--ink);margin-top:56px;padding:22px 0 56px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
 .foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
 .foot a:hover{color:var(--acc)}
+
+/* AI-агенты */
+.agents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.agents{grid-template-columns:1fr}}
+.agent{border:1px solid #e2e7f2;background:#f6f8fd;border-radius:16px;padding:18px 20px}
+.agent h3{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:8px}
+.agent h3 i{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.08em;color:#2f5ad4;background:#e3eafb;border-radius:6px;padding:3px 7px}
+.agent p{margin:0;font-size:15px;line-height:1.5;color:#4a4a4a}
+.agent b{color:#1f3f9a}
+.agent-wide{grid-column:1/-1;background:#fff;border-style:dashed;border-color:#cfd8ea}
