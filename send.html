@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Данил — список к отправке</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --line:#e3e6ec; --txt:#1a1d23; --dim:#6b7280;
+    --accent:#2563eb; --ok:#0f9d58; --warn:#b45309; --warnbg:#fff8e6;
+    --font:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 var(--font)}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:18px 20px;position:sticky;top:0;z-index:10}
+  h1{margin:0 0 4px;font-size:19px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .ver{font-size:11.5px;font-weight:600;color:#0a7d4b;background:#e6f7ee;border:1px solid #bfe8d3;border-radius:100px;padding:2px 9px;letter-spacing:.01em}
+  .sub{color:var(--dim);font-size:13px}
+  main{max-width:900px;margin:0 auto;padding:20px}
+  .contacts{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:22px}
+  .contacts h2{margin:0 0 4px;font-size:15px}
+  .contacts p{margin:0 0 14px;color:var(--dim);font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+  label{display:block;font-size:12px;color:var(--dim);margin-bottom:4px}
+  input{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+  input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+  .progress{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .bar{flex:1;min-width:140px;height:8px;background:#eceef2;border-radius:99px;overflow:hidden}
+  .bar>i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden}
+  .card.done{border-color:var(--ok);background:#f4fbf6}
+  .head{padding:16px 18px;cursor:pointer;display:flex;gap:14px;align-items:flex-start}
+  .num{flex:0 0 32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+  .card.done .num{background:var(--ok)}
+  .head-main{flex:1;min-width:0}
+  .title{font-weight:650;font-size:16px;margin-bottom:2px}
+  .meta{color:var(--dim);font-size:13px}
+  .pay{display:inline-block;background:#eef4ff;color:var(--accent);font-weight:650;padding:2px 9px;border-radius:99px;font-size:13px;margin-top:6px}
+  .card.done .pay{background:#e4f7ea;color:var(--ok)}
+  .body{display:none;padding:0 18px 18px;border-top:1px solid var(--line)}
+  .card.open .body{display:block}
+  .why{background:#f9fafb;border-left:3px solid var(--accent);padding:10px 13px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px}
+  .warn{background:var(--warnbg);border-left:3px solid var(--warn);padding:10px 13px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px;color:#6b4a00}
+  .steps{margin:14px 0}
+  .step{display:flex;gap:10px;margin-bottom:9px;font-size:14px;align-items:flex-start}
+  .step > b:first-child{flex:0 0 18px;height:18px;border-radius:50%;background:#eceef2;color:var(--dim);font-size:11px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.step b{font-weight:650}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  button,a.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 14px;text-decoration:none;color:var(--txt);display:inline-flex;align-items:center;gap:7px}
+  button:hover,a.btn:hover{border-color:#c9cfda;background:#fafbfc}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  button.primary:hover{background:#1d4fd8}
+  button.ok{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:600}
+  button.ok:hover{background:#0c8a4b}
+  pre{background:#f7f8fa;border:1px solid var(--line);border-radius:9px;padding:13px;white-space:pre-wrap;word-wrap:break-word;font:13.5px/1.55 var(--font);max-height:340px;overflow:auto;margin:0}
+  .toggle-letter{margin:0;font-size:12px;padding:4px 9px;border-radius:7px;background:#fff;border:1px solid var(--line);color:var(--dim);cursor:pointer}
+  .toggle-letter:hover{background:#f2f5fa}
+  .letters-box{display:block}
+  .letters-box:not(.show) pre,.letters-box:not(.show) .note{display:none}
+  .letter-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 8px;font-size:13px;color:var(--dim)}
+  .note{font-size:13px;color:var(--dim);margin-top:8px}
+  .hint{background:#eef4ff;border-radius:9px;padding:12px 14px;font-size:13.5px;margin-bottom:20px}
+  .hint b{color:var(--accent)}
+  .footer{color:var(--dim);font-size:12.5px;text-align:center;padding:24px 0 40px}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:#1a1d23;color:#fff;padding:11px 20px;border-radius:9px;font-size:14px;opacity:0;transition:.25s;z-index:100;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(max-width:600px){.head{padding:14px}.body{padding:0 14px 16px}}
+  .perm{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:#1a1d23;color:#fff;padding:12px 18px;font-size:13.5px}
+  .perm b{color:#8fb4ff}
+  .perm span{opacity:.85}
+  .perm button{margin-left:auto;background:#fff;color:#111;border:0;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="perm" class="perm">
+  <b>Один раз разрешите копирование</b>
+  <span>Если браузер спросит про буфер обмена — нажмите «Разрешить». Дальше копирование пойдёт без вопросов.</span>
+  <button onclick="askPerm(this)">Разрешить сейчас</button>
+</div>
+<header>
+  <h1>Список к отправке <span class="ver">версия 19:05</span></h1>
+  <div class="sub">10 вакансий · письма готовы · собрано 04.12.2026, 18:13</div>
+</header>
+
+<main>
+  <div class="hint">
+    <b>Как пользоваться:</b> заполните контакты ниже один раз — они подставятся во все письма автоматически.
+    Затем по каждой вакансии: нажать <b>«Открыть и скопировать»</b> → прочитать описание → вставить письмо на hh.ru → отправить.
+    Отмечайте отправленные галочкой, чтобы не запутаться.
+  </div>
+
+  <div class="contacts">
+    <h2>Ваши контакты</h2>
+    <p>Заполните — подставлю в каждое письмо. Данные сохраняются в этом браузере и никуда не отправляются.</p>
+    <div class="grid">
+      <div><label>Имя</label><input id="c-name" placeholder="Данил" value="Данил"></div>
+      <div><label>Телефон</label><input id="c-phone" placeholder="+7 900 000-00-00"></div>
+      <div><label>Email или Telegram</label><input id="c-contact" placeholder="mail@example.com"></div>
+      <div><label>Дата готовности начать</label><input id="c-date" placeholder="с 20.10.2026"></div>
+    </div>
+    <div class="note">Письма обновляются сразу, как вы вводите данные.</div>
+  </div>
+
+  <div class="progress">
+    <span id="p-label" style="font-weight:650">Отправлено 0 из 10</span>
+    <div class="bar"><i id="p-bar"></i></div>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="footer">
+    Все данные вакансий взяты из выгрузки hh.ru от 16.10.2026.<br>
+    Файл работает без интернета. Ваши контакты никуда не передаются.
+  </div>
+</main>
+
+<div class="toast" id="toast">Скопировано</div>
+
+<script>
+const VACANCIES = [
+ {
+  "n": 1,
+  "id": "139994001",
+  "title": "Специалист по внедрению ИИ и автоматизации бизнес-процессов",
+  "company": "ФЕЛИКС",
+  "pay": "не указана",
+  "area": "удалённо",
+  "published": "04.12.2026",
+  "experience": "1–3 года",
+  "url": "https://hh.ru/vacancy/139994001",
+  "source": "hh.ru",
+  "resume": "Резюме_IT.html",
+  "letter": "139994001_ai4",
+  "why": "AI-агенты и автоматизация — профиль",
+  "warning": "",
+  "letterText": "Здравствуйте!\n\nВнедряю AI-агентов в процессы бизнеса: разбираю, где теряется время, и собираю агента, который закрывает эту работу сам.\n\nЧто уже сделано: агент поддержки клуба отвечает клиентам по данным из базы, агент разбора отказов объясняет причину и сам пишет человеку, агент продлений предлагает следующий абонемент по истории посещений, агент отчётов собирает сводку по журналу событий.\n\nТехнически: LLM через API, structured output, валидация ответов, интеграции через REST и вебхуки, данные в SQL. Агент не отдаёт результат, если данные не прошли проверку.\n\nПортфолио с кейсами: chetvertak.site\n\nДанил\n[телефон], [email/Telegram]\n"
+ },
+ {
+  "n": 2,
+  "id": "140144896",
+  "title": "Java разработчик в отдел автоматизации процессов",
+  "company": "Центр финансовых технологий",
+  "pay": "не указана",
+  "area": "удалённо",
+  "published": "04.12.2026",
+  "experience": "1–3 года",
+  "url": "https://hh.ru/vacancy/140144896",
+  "source": "hh.ru",
+  "resume": "Резюме_IT.html",
+  "letter": "140144896_ai4",
+  "why": "AI-агенты и автоматизация — профиль",
+  "warning": "",
+  "letterText": "Здравствуйте!\n\nJava — мой основной язык: Core, Spring, JDBC. Последние полтора года пишу сервисы автоматизации: API, фоновые задачи, интеграции с внешними системами через REST и вебхуки, данные в PostgreSQL.\n\nВ своих проектах внедряю AI-агентов: агент разбирает обращение, определяет намерение и передаёт дальше структурированные данные, а сервер принимает решение. Агент не заменяет логику — он снимает ручную работу.\n\nБеру задачу целиком: разобрался в процессе, собрал, проверил на реальных данных.\n\nПортфолио с кейсами: chetvertak.site\n\nДанил\n[телефон], [email/Telegram]\n"
+ },
+ {
+  "n": 3,
+  "id": "140141999",
+  "title": "Бизнес-ассистент (AI-first)",
+  "company": "Reblaze",
+  "pay": "от 110 000 ₽",
+  "area": "удалённо",
+  "published": "04.12.2026",
+  "experience": "1–3 года",
+  "url": "https://hh.ru/vacancy/140141999",
+  "source": "hh.ru",
+  "resume": "Резюме_IT.html",
+  "letter": "140141999_ai4",
+  "why": "AI-агенты и автоматизация — профиль",
+  "warning": "",
+  "letterText": "Здравствуйте!\n\nРаботаю в режиме AI-first: беру рутину и превращаю её в поток, где агент делает черновик, а я проверяю результат и отвечаю за финал.\n\nЧто делаю каждый день: собираю сводки и отчёты по данным из разных источников, веду реестры задач и договорённостей, готовлю письма и документы, разбираю входящую почту агентом — позиции, суммы и сроки сами попадают в таблицу.\n\nДо этого почти три года был операционным менеджером на производстве: вёл снабжение и закупки — поставщики, договоры, цены, сроки, — и одновременно отвечал за ИТ: рабочие места, доступы, сеть, учёт техники, резервные копии. Там же начал автоматизировать: разбор писем поставщиков агентом, сводки по закупкам без ручного сбора, напоминания о сроках. Научился договариваться, считать деньги и держать слово — и не терять детали, когда задач двадцать.\n\nТехнически: LLM через API, промпты и structured output, таблицы, SQL, интеграции через REST и вебхуки, автоматизация повторяющихся действий.\n\nМне важно, чтобы ассистент снимал нагрузку с того, кому помогает, а не добавлял ещё один чат, который надо проверять.\n\nПортфолио с кейсами: chetvertak.site\n\nДанил\n[телефон], [email/Telegram]\n"
+ },
+ {
+  "n": 4,
+  "id": "139639071",
+  "title": "AI Automation Engineer (Инженер по AI-автоматизации)",
+  "company": "Скайтек",
+  "pay": "от 100 000 ₽",
+  "area": "удалённо",
+  "published": "04.12.2026",
+  "experience": "1–3 года",
+  "url": "https://hh.ru/vacancy/139639071",
+  "source": "hh.ru",
+  "resume": "Резюме_IT.html",
+  "letter": "139639071_ai4",
+  "why": "AI-агенты и автоматизация — профиль",
+  "warning": "",
+  "letterText": "Здравствуйте!\n\nАвтоматизирую процессы с помощью AI-агентов: разбираю участок, нахожу рутину и собираю решение, которое её убирает.\n\nПрактика: агенты в Telegram-ботах (разбор свободного текста, классификация обращений, первичная поддержка), агент разбора отказов и продлений в системе пропусков клуба, агент отчётов по журналу событий.\n\nТехнически: LLM API, structured output, валидация ответов и обработка ошибок модели, интеграции через REST и вебхуки, Cloudflare Workers, SQL, Git.\n\nПортфолио с кейсами: chetvertak.site\n\nДанил\n[телефон], [email/Telegram]\n"
+ },
+ {
+  "n": 5,
+  "id": "140129877",
+  "title": "AI-разработчик / инженер по автоматизации (Claude Code)",
+  "company": "Мистелла",
+  "pay": "не указана",
+  "area": "удалённо",
+  "published": "03.12.2026",
+  "experience": "1–3 года",
+  "url": "https://hh.ru/vacancy/140129877",
+  "source": "hh.ru",
+  "resume": "Резюме_IT.html",
+  "letter": "140129877_ai4",
+  "why": "AI-агенты и автоматизация — профиль",
+  "warning": "",
+  "letterText": "Здравствуйте!\n\nСобираю AI-агентов под задачи бизнеса и работаю с Claude и другими моделями каждый день: сценарии, роли, инструменты, structured output, проверка результата.\n\nЧто сделано: агент поддержки, который отвечает по данным клиента из базы; агент разбора отказов с объяснением причины; агент продлений; агент отчётов. Плюс боты с оплатой и автовыдачей доступа.\n\nАгент у меня не отдаёт ответ, если структура не прошла проверку, — иначе на выходе получается красивый мусор.\n\nПортфолио с кейсами: chetvertak.site\n\nДанил\n[телефон], [email/Telegram]\n"
+ },
+ {
+  "n": 6,
+  "id": "140106240",
+  "title": "Founding AI Product Engineer / Первый AI-разработчик компании",
+  "company": "Суровцева Наталья Борисовна",
+  "pay": "от 170 000 ₽",
+  "area": "удалённо",
+  "published": "03.12.2026",
+  "experience": "1–3 года",
+  "url": "https://hh.ru/vacancy/140106240",
+  "source": "hh.ru",
+  "resume": "Резюме_IT.html",
+  "letter": "140106240_ai4",
+  "why": "AI-агенты и автоматизация — профиль",
+  "warning": "",
+  "letterText": "Здравствуйте!\n\nСобираю AI-продукты с нуля: от разбора задачи до работающего сервиса, которым пользуются люди.\n\nМой профиль: AI-агенты (сценарии, инструменты, эскалация человеку), LLM через API со structured output, backend на Python и Node.js, интерфейс на React и TypeScript, данные в SQL. Git, Docker, логи и воспроизводимость — в рабочем режиме.\n\nЧто уже работает: система пропусков клуба с четырьмя агентами, бот с оплатой и подписками, каталог с агентом нормализации номенклатуры.\n\nПортфолио с кейсами: chetvertak.site\n\nДанил\n[телефон], [email/Telegram]\n"
+ },
+ {
+  "n": 7,
+  "id": "1000170305",
+  "title": "AI Engineer / Python Developer | LLM Agents & Rag |",
+  "company": "ДеФакто",
+  "pay": "не указана",
+  "area": "удалённо",
+  "published": "01.12.2026",
+  "experience": "1–3 года",
+  "url": "https://career.habr.com/vacancies/1000170305",
+  "source": "Хабр Карьера",
+  "resume": "Резюме_IT.html",
+  "letter": "1000170305_ai4",
+  "why": "AI-агенты и автоматизация — профиль",
+  "warning": "",
+  "letterText": "Здравствуйте!\n\nСобираю AI-агентов и RAG-пайплайны на Python: подключаю LLM через API, готовлю данные, собираю контекст, проверяю ответы и обрабатываю ошибки модели.\n\nЧто уже есть: агенты поддержки и разбора обращений в проектах, structured output с валидацией, интеграции через REST и вебхуки, данные в PostgreSQL. Понимаю, что качество RAG определяется данными и разбиением, а не только моделью.\n\nДовожу до рабочего сервиса и поддерживаю после запуска.\n\nПортфолио с кейсами: chetvertak.site\n\nДанил\n[телефон], [email/Telegram]\n"
+ },
+ {
+  "n": 8,
+  "id": "1000170429",
+  "title": "AI инженерия, LLM",
+  "company": "СОВ ГРУПП",
+  "pay": "до 100 000 ₽",
+  "area": "удалённо",
+  "published": "19.11.2026",
+  "experience": "1–3 года",
+  "url": "https://career.habr.com/vacancies/1000170429",
+  "source": "Хабр Карьера",
+  "resume": "Резюме_IT.html",
+  "letter": "1000170429_ai4",
+  "why": "AI-агенты и автоматизация — профиль",
+  "warning": "",
+  "letterText": "Здравствуйте!\n\nРаботаю с LLM-прикладными задачами: агенты, structured output, обработка ответов, интеграции. Пишу на Python и JavaScript, данные держу в SQL.\n\nВ проектах: агент поддержки, который отвечает по данным клиента, агент разбора отказов, агент продлений и агент отчётов — каждый закрывает свой участок работы. Плюс боты с оплатой и автовыдачей доступа.\n\nПроверяю результат модели кодом: схема, обязательные поля, повтор запроса, отказ вместо мусора.\n\nПортфолио с кейсами: chetvertak.site\n\nДанил\n[телефон], [email/Telegram]\n"
+ },
+ {
+  "n": 9,
+  "id": "1000170788",
+  "title": "🚀 Вакансия: ML Engineer / Machine Learning Engineer",
+  "company": "Sportmenu",
+  "pay": "не указана",
+  "area": "удалённо",
+  "published": "02.12.2026",
+  "experience": "1–3 года",
+  "url": "https://career.habr.com/vacancies/1000170788",
+  "source": "Хабр Карьера",
+  "resume": "Резюме_IT.html",
+  "letter": "1000170788_ai4",
+  "why": "AI-агенты и автоматизация — профиль",
+  "warning": "",
+  "letterText": "Здравствуйте!\n\nРаботаю с моделями в прикладных задачах: подключаю LLM и мультимодальные API, готовлю данные, проверяю качество ответов и строю сервисы вокруг результата.\n\nPython и SQL — рабочая база, backend и API собираю сам, включая фоновые задачи и интеграции. Модель ошибается правдоподобно, поэтому проверка — часть пайплайна.\n\nРазбираюсь по документации в новой модели и довожу до рабочего прототипа.\n\nПортфолио с кейсами: chetvertak.site\n\nДанил\n[телефон], [email/Telegram]\n"
+ },
+ {
+  "n": 10,
+  "id": "140068598",
+  "title": "AI-first Fullstack-разработчик / вайбкодер (Claude)",
+  "company": "Skyclo",
+  "pay": "от 60 000 ₽",
+  "area": "удалённо",
+  "published": "",
+  "experience": "1–3 года",
+  "url": "https://hh.ru/vacancy/140068598",
+  "source": "hh.ru",
+  "resume": "Резюме_IT.html",
+  "letter": "140068598_ai4",
+  "why": "AI-first разработка — прямой профиль",
+  "warning": "",
+  "letterText": "Здравствуйте!\n\nAI-first — мой рабочий режим: сначала смотрю, что можно отдать агенту, и только потом пишу руками.\n\nСобираю fullstack: backend на Node.js и Python, интерфейс на React и TypeScript, данные в SQL, интеграции через REST и вебхуки. В проектах внедряю AI-агентов: поддержка клиентов, разбор обращений, отчёты — каждый закрывает свой участок работы.\n\nПроверяю то, что отдаёт модель: схема ответа, обязательные поля, повтор запроса и отказ вместо красивого мусора.\n\nПортфолио с кейсами: chetvertak.site\n\nДанил\n[телефон], [email/Telegram]\n"
+ }
+];
+const LS_CONTACTS = 'danil_contacts_v1';
+const LS_SENT = 'danil_sent_v1';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let contacts = { name:'Данил', phone:'', contact:'', date:'' };
+let sent = {};
+
+try { const c = localStorage.getItem(LS_CONTACTS); if (c) contacts = JSON.parse(c); } catch {}
+try { const s = localStorage.getItem(LS_SENT); if (s) sent = JSON.parse(s); } catch {}
+
+function save() {
+  try { localStorage.setItem(LS_CONTACTS, JSON.stringify(contacts)); } catch {}
+  try { localStorage.setItem(LS_SENT, JSON.stringify(sent)); } catch {}
+}
+
+function fillLetter(text) {
+  return text
+    .replace(/\[Имя\]/g, contacts.name || '[Имя]')
+    .replace(/\[телефон\]/g, contacts.phone || '[телефон]')
+    .replace(/\[email\/Telegram\]/g, contacts.contact || '[email/Telegram]')
+    .replace(/\[укажите дату\]/g, contacts.date || '[укажите дату]')
+    .replace(/\[график\]/g, 'график')
+    .replace(/\[дата\]/g, contacts.date || '[дата]');
+}
+
+function render() {
+  $('list').innerHTML = VACANCIES.map(v => {
+    const done = !!sent[v.id];
+    const letter = fillLetter(v.letterText);
+    const missing = [];
+    if (!contacts.phone) missing.push('телефон');
+    if (!contacts.contact) missing.push('email/Telegram');
+    return `
+    <div class="card${done ? ' done' : ''}" id="card-${v.id}">
+      <div class="head" onclick="toggle('${v.id}')">
+        <div class="num">${done ? '✓' : v.n}</div>
+        <div class="head-main">
+          <div class="title">${esc(v.title)}</div>
+          <div class="meta">${esc(v.company)} · ${esc(v.area)} · ${esc(v.experience)} · опубликовано ${esc(v.published)}</div>
+          <div class="pay">${esc(v.pay)}</div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="why"><b>Почему подходит:</b> ${esc(v.why)}</div>
+        ${v.warning ? `<div class="warn"><b>Обратите внимание:</b> ${esc(v.warning)}</div>` : ''}
+
+        <div class="steps">
+          <div class="step"><b>1</b><span>Нажмите <b>«Открыть и скопировать»</b> — вакансия откроется в новой вкладке, письмо сразу окажется в буфере обмена.</span></div>
+          <div class="step"><b>2</b><span>Прочитайте описание целиком — так вы не попадёте на «офис под видом удалёнки».</span></div>
+          <div class="step"><b>3</b><span>Нажмите «Откликнуться» на hh.ru и вставьте письмо из буфера.</span></div>
+          <div class="step"><b>4</b><span>Приложите файл ${esc(v.resume)} из папки CV.</span></div>
+          <div class="step"><b>5</b><span>Отправьте и отметьте карточку галочкой.</span></div>
+        </div>
+
+        <div class="btns">
+          <button class="primary" data-url="${esc(v.url)}" onclick="openAndCopy('${v.id}', this)">Открыть и скопировать</button>
+          <button class="${done ? '' : 'ok'}" onclick="markSent('${v.id}')">${done ? 'Снять отметку' : 'Отметил как отправленное'}</button>
+        </div>
+
+        ${missing.length ? `<div class="warn">Не заполнено: ${missing.join(', ')}. Впишите контакты вверху страницы.</div>` : ''}
+
+        <div class="letters-box show" id="lb-${v.id}">
+          <div class="letter-head">
+            <b>Текст письма</b>
+            <button class="toggle-letter" onclick="toggleLetter('${v.id}')">Скрыть / показать</button>
+          </div>
+          <pre id="lt-${v.id}">${esc(letter)}</pre>
+          <div class="note">Резюме для этой вакансии: <b>${esc(v.resume)}</b></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const n = VACANCIES.filter(v => sent[v.id]).length;
+  $('p-label').textContent = `Отправлено ${n} из ${VACANCIES.length}`;
+  $('p-bar').style.width = (100 * n / VACANCIES.length) + '%';
+}
+
+function toggle(id) { $('card-' + id).classList.toggle('open'); }
+function toggleLetter(id) { $('lb-' + id).classList.toggle('show'); }
+
+// Одна кнопка: открыть вакансию и положить письмо в буфер.
+// Вкладку открываем первым действием, пока браузер считает клик жестом пользователя:
+// после await или промиса он уже может заблокировать всплывающее окно.
+function openAndCopy(id, btn) {
+  const v = VACANCIES.find(x => String(x.id) === String(id));
+  const text = fillLetter(v.letterText);
+  const url = (btn && btn.dataset && btn.dataset.url) || (v && v.url) || '';
+
+  // Копируем ДО открытия вкладки: пока страница в фокусе, execCommand работает
+  // без разрешений и без запросов «разрешить доступ к буферу обмена».
+  const copied = copySync(text);
+
+  let win = null;
+  try {
+    win = window.open(url, '_blank');
+    if (win) win.opener = null;
+  } catch (e) { win = null; }
+
+  if (copied) {
+    if (win) toast('Вакансия открыта, письмо в буфере');
+    else toast('Письмо скопировано. Вкладку заблокировал браузер — разрешите всплывающие окна');
+    if (btn) {
+      const original = btn.textContent;
+      btn.textContent = win ? 'Открыто и скопировано ✓' : 'Скопировано ✓';
+      setTimeout(() => { btn.textContent = original; }, 1800);
+    }
+    return;
+  }
+
+  copyText(text, () => {
+    if (win) toast('Вакансия открыта, письмо в буфере');
+    else toast('Письмо скопировано. Вкладку заблокировал браузер — разрешите всплывающие окна');
+    if (btn) {
+      const original = btn.textContent;
+      btn.textContent = win ? 'Открыто и скопировано ✓' : 'Скопировано ✓';
+      setTimeout(() => { btn.textContent = original; }, 1800);
+    }
+  }, () => {
+    // Копирование не удалось: показываем письмо и выделяем его для ручного Ctrl+C
+    const box = document.getElementById('lb-' + id);
+    const pre = document.getElementById('lt-' + id);
+    if (box) box.classList.add('show');
+    if (pre) {
+      const range = document.createRange();
+      range.selectNodeContents(pre);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+    toast('Скопировать не удалось. Текст письма выделен — нажмите Ctrl+C');
+  });
+}
+
+// Синхронное копирование без разрешений: работает, пока страница в фокусе.
+function copySync(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '0';
+  ta.style.left = '-9999px';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  ta.setSelectionRange(0, ta.value.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+// Просим у браузера разрешение один раз: после «Разрешить» он больше не спрашивает.
+async function askPerm(btn) {
+  const box = document.getElementById('perm');
+  try {
+    await navigator.clipboard.writeText('разрешение на копирование выдано');
+    if (btn) btn.textContent = 'Разрешено ✓';
+    setTimeout(() => { if (box) box.style.display = 'none'; }, 1200);
+    try { localStorage.setItem('clipOk', '1'); } catch (e) {}
+  } catch (e) {
+    if (btn) btn.textContent = 'Нажмите «Разрешить» в диалоге';
+  }
+}
+
+function copyText(text, done, fail) {
+  const onFail = typeof fail === 'function' ? fail : () => alert('Не удалось скопировать. Выделите текст письма вручную.');
+  if (copySync(text)) { done(); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(onFail);
+  } else onFail();
+}
+function fallback(text, done, onFail) {
+  if (copySync(text)) done(); else onFail();
+}
+
+function markSent(id) {
+  sent[id] = !sent[id];
+  save(); render();
+  toast(sent[id] ? 'Отмечено как отправленное' : 'Отметка снята');
+}
+
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove('show'), 1900);
+}
+
+['name','phone','contact','date'].forEach(k => {
+  const el = $('c-' + k);
+  el.value = contacts[k] || '';
+  el.addEventListener('input', () => { contacts[k] = el.value.trim(); save(); updateLetters(); });
+});
+
+function updateLetters() {
+  for (const v of VACANCIES) {
+    const pre = $('lt-' + v.id);
+    if (pre) pre.textContent = fillLetter(v.letterText);
+  }
+  // перерисовываем предупреждения о незаполненных контактах
+  const needRedraw = !contacts.phone || !contacts.contact;
+  if (needRedraw !== window._prevNeed) { window._prevNeed = needRedraw; render(); }
+}
+
+render();
+window._prevNeed = !contacts.phone || !contacts.contact;
+</script>
+</body>
+</html>
